@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An educational walkthrough of a reinforcement-learning and EEG analysis using the public OpenNeuro ds003822 dataset.">
+  <title>Feedback, learning, and EEG</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172c36;
+      --muted: #536770;
+      --paper: #f5f7f4;
+      --card: #ffffff;
+      --line: #dbe4e0;
+      --teal: #087e78;
+      --teal-dark: #075b59;
+      --mint: #dff3ec;
+      --gold: #efa94b;
+      --coral: #d9705d;
+      --blue: #577d9b;
+      --shadow: 0 18px 44px rgba(23, 44, 54, .08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 16px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: var(--teal-dark); text-underline-offset: 3px; }
+    a:hover { color: var(--teal); }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 72px 24px 78px;
+      color: #f6fbf7;
+      background: radial-gradient(circle at 83% 20%, rgba(239,169,75,.24), transparent 23rem), linear-gradient(125deg, #12353d 0%, #145a5b 56%, #087e78 100%);
+    }
+    .hero::after {
+      position: absolute; right: -80px; bottom: -210px; width: 510px; height: 510px;
+      border: 1px solid rgba(255,255,255,.18); border-radius: 50%; content: "";
+      box-shadow: 0 0 0 42px rgba(255,255,255,.035), 0 0 0 84px rgba(255,255,255,.025);
+      pointer-events: none;
+    }
+    .wrap { width: min(1080px, 100% - 40px); margin: 0 auto; }
+    .hero .wrap { position: relative; z-index: 1; }
+    .eyebrow { margin: 0 0 12px; color: #b6e5d6; font-size: .76rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { max-width: 760px; margin: 0; font-size: clamp(2.25rem, 5vw, 4.4rem); line-height: 1.04; letter-spacing: -.045em; }
+    .hero-copy { max-width: 700px; margin: 22px 0 0; color: #dcebe6; font-size: clamp(1.05rem, 2vw, 1.2rem); }
+    .hero-note { display: inline-flex; align-items: center; gap: 9px; margin-top: 28px; padding: 8px 12px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; color: #f6fbf7; font-size: .88rem; }
+    .hero-note span { width: 8px; height: 8px; border-radius: 50%; background: #9ee2c8; }
+    main { padding: 34px 0 72px; }
+    .section { margin-top: 42px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 18px; }
+    h2 { margin: 0; font-size: clamp(1.45rem, 2.5vw, 2rem); line-height: 1.2; letter-spacing: -.025em; }
+    h3 { margin: 0 0 8px; font-size: 1.08rem; line-height: 1.3; }
+    p { margin: 0 0 12px; }
+    .subhead { max-width: 620px; margin: 8px 0 0; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card { padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); box-shadow: var(--shadow); }
+    .stat-label { color: var(--muted); font-size: .86rem; font-weight: 700; }
+    .stat-value { display: block; margin: 6px 0 1px; font-size: clamp(1.9rem, 4vw, 2.65rem); font-weight: 800; letter-spacing: -.045em; line-height: 1.1; }
+    .stat-note { color: var(--muted); font-size: .88rem; }
+    .callout { display: grid; grid-template-columns: 42px 1fr; gap: 15px; align-items: start; margin-top: 18px; padding: 22px; border: 1px solid #b9dfd1; border-radius: 18px; background: var(--mint); }
+    .callout-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; color: var(--teal-dark); background: #c4e9dc; font-size: 1.25rem; font-weight: 900; }
+    .callout p { margin: 0; color: #35544f; }
+    .chart-card { padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); box-shadow: var(--shadow); }
+    .chart-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+    .chart-top p { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }
+    .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; color: var(--muted); font-size: .82rem; }
+    .key { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 10px; height: 10px; border-radius: 3px; background: var(--teal); }
+    .swatch.control { background: var(--gold); }
+    .chart { position: relative; padding-bottom: 28px; }
+    .axis { position: absolute; top: 0; right: 0; bottom: 27px; left: 215px; pointer-events: none; }
+    .axis::before { position: absolute; top: 0; bottom: 0; left: 12.5%; border-left: 2px dashed #a5b7b0; content: ""; }
+    .bars { position: relative; z-index: 1; }
+    .bar-row { display: grid; grid-template-columns: 200px 1fr 62px; gap: 15px; align-items: center; min-height: 46px; }
+    .bar-label { color: #344b55; font-size: .92rem; }
+    .bar-track { height: 15px; overflow: hidden; border-radius: 999px; background: #edf1ef; }
+    .bar { height: 100%; min-width: 3px; border-radius: inherit; background: var(--teal); }
+    .bar.control { background: var(--gold); }
+    .bar.erp { background: var(--blue); }
+    .bar-value { text-align: right; font-variant-numeric: tabular-nums; font-weight: 800; }
+    .axis-labels { display: flex; justify-content: space-between; margin: 7px 62px 0 215px; color: #6a7b82; font-size: .78rem; }
+    .chance-label { margin: 15px 0 0 215px; color: var(--muted); font-size: .82rem; }
+    .chance-label strong { color: var(--ink); }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; counter-reset: step; }
+    .step { position: relative; min-height: 174px; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+    .step::before { display: grid; place-items: center; width: 31px; height: 31px; margin-bottom: 15px; border-radius: 10px; color: #fff; background: var(--teal); content: counter(step); counter-increment: step; font-size: .88rem; font-weight: 800; }
+    .step p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .plain-card { padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+    .formula { display: inline-block; margin: 6px 0 12px; padding: 9px 12px; border-radius: 10px; color: #174c4b; background: #e5f4ef; font: 600 1.05rem/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .plain-card p, .plain-card li { color: var(--muted); }
+    .plain-card ul { margin: 9px 0 0; padding-left: 20px; }
+    .control-list { display: grid; gap: 10px; }
+    .control-item { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 18px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .control-item:last-child { padding-bottom: 0; border: 0; }
+    .control-item span:first-child { color: #405760; }
+    .control-value { font-variant-numeric: tabular-nums; font-weight: 800; }
+    .badge { padding: 4px 9px; border-radius: 999px; color: #77520d; background: #fff0d4; font-size: .76rem; font-weight: 800; }
+    details { border: 1px solid var(--line); border-radius: 15px; background: var(--card); }
+    details + details { margin-top: 10px; }
+    summary { padding: 16px 19px; cursor: pointer; font-weight: 750; }
+    details p { padding: 0 19px 17px; color: var(--muted); }
+    .source-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .source-links a { display: inline-flex; padding: 9px 12px; border: 1px solid var(--line); border-radius: 11px; background: #fff; font-size: .9rem; font-weight: 700; }
+    .downloads { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .downloads a { display: inline-flex; align-items: center; gap: 7px; padding: 10px 13px; border-radius: 11px; color: white; background: var(--teal-dark); font-size: .88rem; font-weight: 750; text-decoration: none; }
+    .downloads a:hover { background: var(--teal); }
+    .footnote { margin-top: 22px; padding: 15px 18px; border-left: 3px solid var(--gold); border-radius: 0 12px 12px 0; color: var(--muted); background: #fff8ec; font-size: .9rem; }
+    footer { padding: 22px 0 34px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+    @media (max-width: 760px) {
+      .hero { padding: 54px 0 60px; }
+      .grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .two-col { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 135px 1fr 55px; gap: 9px; }
+      .axis { left: 144px; }
+      .axis-labels { margin-left: 144px; }
+      .chance-label { margin-left: 144px; }
+      .bar-label { font-size: .83rem; }
+    }
+    @media (max-width: 460px) {
+      .wrap { width: min(100% - 28px, 1080px); }
+      .steps { grid-template-columns: 1fr; }
+      .step { min-height: unset; }
+      .chart-card { padding: 17px 13px; }
+      .bar-row { grid-template-columns: 104px 1fr 49px; gap: 7px; }
+      .axis { left: 111px; }
+      .axis-labels { margin-left: 111px; margin-right: 49px; }
+      .chance-label { margin-left: 111px; }
+      .bar-label { line-height: 1.25; }
+      .bar-value { font-size: .83rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">A learning project with public EEG data</p>
+      <h1>Can feedback signals predict a switch?</h1>
+      <p class="hero-copy">We fit a simple reinforcement-learning model to choices, then asked whether the brain’s response to feedback helped predict the next button switch.</p>
+      <div class="hero-note"><span aria-hidden="true"></span>Group-level results · 25 participants · OpenNeuro ds003822</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="section" aria-labelledby="glance-title">
+      <div class="section-heading">
+        <div><h2 id="glance-title">The short version</h2><p class="subhead">The behavioral model learned useful patterns. Adding EEG feedback did not improve its predictions.</p></div>
+      </div>
+      <div class="grid">
+        <article class="card"><span class="stat-label">People in the dataset</span><strong class="stat-value">25</strong><span class="stat-note">Each completed 200 cue-choice-feedback trials in the task files.</span></article>
+        <article class="card"><span class="stat-label">Held-out choice accuracy</span><strong class="stat-value">67.25%</strong><span class="stat-note">Behavior model tested on each person’s last 80 trials.</span></article>
+        <article class="card"><span class="stat-label">AUC change after adding ERP</span><strong class="stat-value">−0.0005</strong><span class="stat-note">Behavior plus ERP compared with behavior alone.</span></article>
+      </div>
+      <div class="callout">
+        <div class="callout-icon" aria-hidden="true">i</div>
+        <p><strong>What we found:</strong> feedback ERP did not add measurable next-switch prediction beyond the behavior model. The model passed the chance check, but matched a simple cue-only baseline rather than beating it.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="chart-title">
+      <div class="section-heading"><div><h2 id="chart-title">How well did each model do?</h2><p class="subhead">AUC summarizes how well a model separates “switch next” from “stay.” A score of 0.5 is chance-level ranking.</p></div></div>
+      <div class="chart-card">
+        <div class="chart-top">
+          <div><strong>Leave-one-participant-out results</strong><p>Each test fold held out one person entirely.</p></div>
+          <div class="legend" aria-label="Chart legend"><span class="key"><span class="swatch"></span>Model</span><span class="key"><span class="swatch control"></span>Control</span></div>
+        </div>
+        <div class="chart" role="img" aria-label="AUC chart: behavior only 0.7493; behavior plus ERP 0.7488; ERP only 0.5065; time-order shift 0.7476; artifact signals only 0.5047. Chance level is 0.5.">
+          <div class="axis" aria-hidden="true"></div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-label">Behavior only</span><div class="bar-track"><div class="bar" style="width:74.83%"></div></div><span class="bar-value">0.7493</span></div>
+            <div class="bar-row"><span class="bar-label">Behavior + ERP</span><div class="bar-track"><div class="bar" style="width:74.71%"></div></div><span class="bar-value">0.7488</span></div>
+            <div class="bar-row"><span class="bar-label">ERP only</span><div class="bar-track"><div class="bar erp" style="width:14.13%"></div></div><span class="bar-value">0.5065</span></div>
+            <div class="bar-row"><span class="bar-label">Time-order shift</span><div class="bar-track"><div class="bar control" style="width:74.40%"></div></div><span class="bar-value">0.7476</span></div>
+            <div class="bar-row"><span class="bar-label">Eye/muscle signals</span><div class="bar-track"><div class="bar control" style="width:13.68%"></div></div><span class="bar-value">0.5047</span></div>
+          </div>
+          <div class="axis-labels" aria-hidden="true"><span>0.45</span><span>0.55</span><span>0.65</span><span>0.75</span><span>0.85</span></div>
+          <p class="chance-label"><strong>Dashed line:</strong> chance-level AUC = 0.50</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="steps-title">
+      <div class="section-heading"><div><h2 id="steps-title">What happened in the analysis?</h2><p class="subhead">The order matters: first check the choices, then ask whether EEG adds anything.</p></div></div>
+      <div class="steps">
+        <article class="step"><h3>Read the task</h3><p>Match each cue, button press, and feedback event in the public EEG files.</p></article>
+        <article class="step"><h3>Rebuild the choice rule</h3><p>Use the task’s original files to identify which button was optimal for each cue.</p></article>
+        <article class="step"><h3>Fit and check learning</h3><p>Fit learning rate and choice strength on the first 120 trials; predict the next 80.</p></article>
+        <article class="step"><h3>Compare brain signals</h3><p>Measure the feedback response and test whether it improves held-out predictions.</p></article>
+      </div>
+    </section>
+
+    <section class="section two-col" aria-label="Model and control details">
+      <article class="plain-card">
+        <h2>What is reinforcement learning?</h2>
+        <p>The model keeps a running value for each response to each cue. After feedback, it nudges the value toward the outcome.</p>
+        <div class="formula" aria-label="Q is updated by adding learning rate times feedback minus current value">value ← value + learning rate × (feedback − value)</div>
+        <p>A <strong>learning rate</strong> sets how quickly values change. A <strong>choice strength</strong> sets how consistently the model favors the higher-valued response.</p>
+      </article>
+      <article class="plain-card">
+        <h2>Checks that keep us honest</h2>
+        <div class="control-list">
+          <div class="control-item"><span>ERP shuffled within task groups</span><span class="control-value">p = 0.166 <span class="badge">not significant</span></span></div>
+          <div class="control-item"><span>Outcome labels shuffled</span><span class="control-value">AUC 0.497</span></div>
+          <div class="control-item"><span>Eye and muscle proxy signals alone</span><span class="control-value">AUC 0.505</span></div>
+          <div class="control-item"><span>ERP time order shifted</span><span class="control-value">AUC 0.748</span></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" aria-labelledby="limits-title">
+      <div class="section-heading"><div><h2 id="limits-title">A few details worth knowing</h2><p class="subhead">This page is a learning summary, not a clinical tool.</p></div></div>
+      <details>
+        <summary>Why are there 200 trials if the paper says 160?</summary>
+        <p>The paper describes 40 trials for each of four conditions. The dataset’s original task files and analysis script specify 50 for each condition, and the event logs contain 200 linked trials. No clear marker identifies 40 trials to remove, so all 200 were kept and the mismatch is reported.</p>
+      </details>
+      <details>
+        <summary>Was the EEG cleaned before measuring it?</summary>
+        <p>Signals were filtered and average-referenced, an eye-signal channel was used to identify blink components, and very large-amplitude epochs were removed. Epoch retention varied across participants; leaving the lowest-retention participant out did not change the cross-validation scores.</p>
+      </details>
+      <details>
+        <summary>What should I take away?</summary>
+        <p>In this dataset and with this feedback measure, the reinforcement-learning model predicted switching, but the EEG feature did not improve those predictions. That does not mean feedback ERPs never relate to learning; it means this analysis did not find extra predictive value here.</p>
+      </details>
+    </section>
+
+    <section class="section" aria-labelledby="files-title">
+      <div class="section-heading"><div><h2 id="files-title">Explore the files</h2><p class="subhead">Download the summary tables or read the full methods and results.</p></div></div>
+      <div class="downloads">
+        <a href="data/analysis_summary.json" download>Group results summary</a>
+        <a href="data/cv_metrics.csv" download>Group model scores</a>
+      </div>
+      <div class="source-links" aria-label="Dataset sources">
+        <a href="https://openneuro.org/datasets/ds003822/versions/1.1.0" target="_blank" rel="noreferrer">OpenNeuro dataset ↗</a>
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9578330/" target="_blank" rel="noreferrer">Research paper ↗</a>
+        <a href="https://github.com/OpenNeuroDatasets/ds003822" target="_blank" rel="noreferrer">Task files ↗</a>
+      </div>
+      <p class="footnote">These results describe group-level patterns in a public dataset. They do not diagnose or describe any participant’s health.</p>
+    </section>
+  </main>
+
+  <footer><div class="wrap">Made as an educational EEG and reinforcement-learning project. No external scripts or libraries are needed to view this page.</div></footer>
+</body>
+</html>
+
