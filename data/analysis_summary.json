@@ -1,0 +1,71 @@
+{
+  "dataset": "OpenNeuro ds003822 v1.1.0",
+  "behavior_gate_pass": true,
+  "behavior_model": "Source-aligned Q-learning; actions are optimal/suboptimal responses, outcomes are reward/punishment, Q starts at 0.5.",
+  "parameter_fit": "Per participant, chronological trials 1-120; predictions scored on trials 121-200.",
+  "behavior_rl_mean_accuracy": 0.6725000000000001,
+  "chance": 0.5,
+  "behavior_gain_over_chance_95ci": [
+    0.115,
+    0.236
+  ],
+  "cue_mode_baseline_mean_accuracy": 0.6725,
+  "rl_minus_cue_mode_mean_accuracy": 6.661338147750939e-18,
+  "rl_minus_cue_mode_95ci": [
+    -0.025999999999999995,
+    0.026000000000000002
+  ],
+  "participants": 25,
+  "test_choice_trials": 2000,
+  "trial_count_note": "Original task files and scripts specify 50 trials in each of four conditions (200 total); the paper reports 40 per condition. No trials were removed without an identified phase marker.",
+  "question": "Does FCz/Cz feedback ERP predict next-trial switching beyond the cue-specific RL switch probability?",
+  "cv_metrics": [
+    {
+      "model": "behavior_only",
+      "auc": 0.7493276640344921,
+      "balanced_accuracy": 0.6754165624516144,
+      "log_loss": 0.5844832549890265
+    },
+    {
+      "model": "behavior_plus_erp",
+      "auc": 0.7488357689879825,
+      "balanced_accuracy": 0.6756232060123153,
+      "log_loss": 0.5850651789292997
+    },
+    {
+      "model": "erp_only",
+      "auc": 0.5065185026381296,
+      "balanced_accuracy": 0.5011648265266017,
+      "log_loss": 0.6934898502555896
+    },
+    {
+      "model": "time_order_shift",
+      "auc": 0.7475911435071045,
+      "balanced_accuracy": 0.673153011517252,
+      "log_loss": 0.5855702369388484
+    },
+    {
+      "model": "artifact_signals_only",
+      "auc": 0.5047069472731387,
+      "balanced_accuracy": 0.5004895129881731,
+      "log_loss": 0.6949624080577802
+    }
+  ],
+  "behavior_plus_erp_auc_delta": -0.0004918950465095939,
+  "behavior_plus_erp_log_loss_delta": 0.0005819239402731213,
+  "erp_shuffled_auc_mean": 0.7483912054406212,
+  "erp_shuffled_auc_95pct": 0.7494883338692965,
+  "erp_permutation_p": 0.1656686626746507,
+  "shuffled_label_auc_mean": 0.49738865187408443,
+  "shuffled_label_auc_95pct": [
+    0.4506884446350091,
+    0.5315732899798716
+  ],
+  "shuffled_label_permutation_p": 0.001996007984031936,
+  "artifact_controls_available": [
+    "eog_artifact",
+    "muscle_proxy"
+  ],
+  "n_erp_matched_rows": 1837,
+  "conclusion": "No evidence that feedback ERP adds predictive value: participant-held-out AUC did not improve over behavior-only, and ERP-label shuffles were not significant."
+}
