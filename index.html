@@ -111,12 +111,28 @@
     .downloads a { display: inline-flex; align-items: center; gap: 7px; padding: 10px 13px; border-radius: 11px; color: white; background: var(--teal-dark); font-size: .88rem; font-weight: 750; text-decoration: none; }
     .downloads a:hover { background: var(--teal); }
     .footnote { margin-top: 22px; padding: 15px 18px; border-left: 3px solid var(--gold); border-radius: 0 12px 12px 0; color: var(--muted); background: #fff8ec; font-size: .9rem; }
+    .intro { max-width: 760px; font-size: 1.08rem; }
+    .trial-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+    .flow-step { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+    .flow-icon { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 12px; border-radius: 13px; background: var(--mint); font-size: 1.25rem; }
+    .flow-step p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .answer { padding: 25px; border: 1px solid #b9dfd1; border-radius: 18px; background: var(--mint); }
+    .answer strong { color: var(--teal-dark); }
+    .result-card { display: grid; grid-template-columns: 110px 1fr; gap: 18px; align-items: center; }
+    .result-number { color: var(--teal-dark); font-size: 1.8rem; font-weight: 850; letter-spacing: -.04em; }
+    .result-card p { margin: 0; color: var(--muted); }
+    .glossary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .glossary article { padding: 18px; border-radius: 15px; background: #eef3f1; }
+    .glossary p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .details-intro { color: var(--muted); }
     footer { padding: 22px 0 34px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
     @media (max-width: 760px) {
       .hero { padding: 54px 0 60px; }
       .grid { grid-template-columns: 1fr; }
       .steps { grid-template-columns: repeat(2, 1fr); }
       .two-col { grid-template-columns: 1fr; }
+      .trial-flow, .glossary { grid-template-columns: repeat(2, 1fr); }
+      .result-card { grid-template-columns: 1fr; gap: 4px; }
       .bar-row { grid-template-columns: 135px 1fr 55px; gap: 9px; }
       .axis { left: 144px; }
       .axis-labels { margin-left: 144px; }
@@ -126,6 +142,7 @@
     @media (max-width: 460px) {
       .wrap { width: min(100% - 28px, 1080px); }
       .steps { grid-template-columns: 1fr; }
+      .trial-flow, .glossary { grid-template-columns: 1fr; }
       .step { min-height: unset; }
       .chart-card { padding: 17px 13px; }
       .bar-row { grid-template-columns: 104px 1fr 49px; gap: 7px; }
@@ -140,97 +157,88 @@
 <body>
   <header class="hero">
     <div class="wrap">
-      <p class="eyebrow">A learning project with public EEG data</p>
-      <h1>Can feedback signals predict a switch?</h1>
-      <p class="hero-copy">We fit a simple reinforcement-learning model to choices, then asked whether the brain’s response to feedback helped predict the next button switch.</p>
-      <div class="hero-note"><span aria-hidden="true"></span>Group-level results · 25 participants · OpenNeuro ds003822</div>
+      <p class="eyebrow">A beginner-friendly EEG project</p>
+      <h1>Can brain signals help explain how we learn?</h1>
+      <p class="hero-copy">People make choices, get feedback, and learn what tends to work. This project used a public EEG study to ask whether brain activity after feedback helps predict what someone chooses next.</p>
+      <div class="hero-note"><span aria-hidden="true"></span>Public study · 25 participants · Learning project, not a medical tool</div>
     </div>
   </header>
 
   <main class="wrap">
     <section class="section" aria-labelledby="glance-title">
       <div class="section-heading">
-        <div><h2 id="glance-title">The short version</h2><p class="subhead">The behavioral model learned useful patterns. Adding EEG feedback did not improve its predictions.</p></div>
+        <div><h2 id="glance-title">Start here: what was the question?</h2><p class="subhead intro">Could the brain’s response to feedback tell us something about the next choice that we couldn’t already learn from the person’s choices?</p></div>
       </div>
+      <div class="answer"><strong>Short answer:</strong> The model using choices and feedback predicted later choices better than chance. Adding the EEG measure did not make those predictions better. That is a useful result: in this analysis, the EEG feature did not add extra predictive information.</div>
+    </section>
+
+    <section class="section" aria-labelledby="trial-title">
+      <div class="section-heading"><div><h2 id="trial-title">What happened in the study?</h2><p class="subhead">Each round followed a simple pattern.</p></div></div>
+      <div class="trial-flow">
+        <article class="flow-step"><div class="flow-icon" aria-hidden="true">👀</div><h3>See a cue</h3><p>A symbol or situation appeared on the screen.</p></article>
+        <article class="flow-step"><div class="flow-icon" aria-hidden="true">🔘</div><h3>Choose a button</h3><p>The participant picked one of the available responses.</p></article>
+        <article class="flow-step"><div class="flow-icon" aria-hidden="true">🎁</div><h3>Get feedback</h3><p>The screen showed the outcome. Some choices tended to work better than others.</p></article>
+        <article class="flow-step"><div class="flow-icon" aria-hidden="true">〰️</div><h3>Record EEG</h3><p>A cap with sensors recorded tiny electrical changes at the scalp around the feedback.</p></article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="eeg-title">
+      <div class="section-heading"><div><h2 id="eeg-title">EEG, in everyday language</h2><p class="subhead">EEG is a way to record patterns of electrical activity from the scalp.</p></div></div>
+      <div class="glossary">
+        <article><h3>What the cap does</h3><p>Sensors pick up tiny voltage changes made by many brain cells working together. EEG does not read thoughts.</p></article>
+        <article><h3>What “feedback response” means</h3><p>We look at how the EEG signal changes just after the person sees an outcome.</p></article>
+        <article><h3>What this project did</h3><p>It reanalysed EEG and choices already shared in a public research dataset. No new EEG was collected. It is EEG research, not a brain-computer interface: it does not control a device.</p></article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="model-title">
+      <div class="section-heading"><div><h2 id="model-title">How did we model learning?</h2><p class="subhead">Think of the model as keeping a small scorecard in its head.</p></div></div>
+      <div class="plain-card">
+        <p>For each cue and button, the model keeps a score for how rewarding that choice has been so far. After feedback, it nudges the score up or down. Then it uses the scores to estimate which button the person may choose next.</p>
+        <p><strong>Learning rate</strong> means how quickly the score changes after feedback. We fitted the model using the first 120 trials for each person, then checked its predictions on the next 80 trials it had not learned from.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="results-title">
+      <div class="section-heading"><div><h2 id="results-title">What did we find?</h2><p class="subhead">Here are the main results without the statistics jargon.</p></div></div>
       <div class="grid">
-        <article class="card"><span class="stat-label">People in the dataset</span><strong class="stat-value">25</strong><span class="stat-note">Each completed 200 cue-choice-feedback trials in the task files.</span></article>
-        <article class="card"><span class="stat-label">Held-out choice accuracy</span><strong class="stat-value">67.25%</strong><span class="stat-note">Behavior model tested on each person’s last 80 trials.</span></article>
-        <article class="card"><span class="stat-label">AUC change after adding ERP</span><strong class="stat-value">−0.0005</strong><span class="stat-note">Behavior plus ERP compared with behavior alone.</span></article>
-      </div>
-      <div class="callout">
-        <div class="callout-icon" aria-hidden="true">i</div>
-        <p><strong>What we found:</strong> feedback ERP did not add measurable next-switch prediction beyond the behavior model. The model passed the chance check, but matched a simple cue-only baseline rather than beating it.</p>
+        <article class="card result-card"><strong class="result-number">67%</strong><p>The behavior model predicted about two out of every three later choices. These were choices it had not used to learn its settings.</p></article>
+        <article class="card result-card"><strong class="result-number">No boost</strong><p>Adding the EEG feedback measure did not improve predictions compared with using behavior alone.</p></article>
+        <article class="card result-card"><strong class="result-number">One study</strong><p>This is one dataset and one way of measuring EEG. It does not mean EEG can never help explain learning.</p></article>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="chart-title">
-      <div class="section-heading"><div><h2 id="chart-title">How well did each model do?</h2><p class="subhead">AUC summarizes how well a model separates “switch next” from “stay.” A score of 0.5 is chance-level ranking.</p></div></div>
-      <div class="chart-card">
-        <div class="chart-top">
-          <div><strong>Leave-one-participant-out results</strong><p>Each test fold held out one person entirely.</p></div>
-          <div class="legend" aria-label="Chart legend"><span class="key"><span class="swatch"></span>Model</span><span class="key"><span class="swatch control"></span>Control</span></div>
-        </div>
-        <div class="chart" role="img" aria-label="AUC chart: behavior only 0.7493; behavior plus ERP 0.7488; ERP only 0.5065; time-order shift 0.7476; artifact signals only 0.5047. Chance level is 0.5.">
-          <div class="axis" aria-hidden="true"></div>
-          <div class="bars">
-            <div class="bar-row"><span class="bar-label">Behavior only</span><div class="bar-track"><div class="bar" style="width:74.83%"></div></div><span class="bar-value">0.7493</span></div>
-            <div class="bar-row"><span class="bar-label">Behavior + ERP</span><div class="bar-track"><div class="bar" style="width:74.71%"></div></div><span class="bar-value">0.7488</span></div>
-            <div class="bar-row"><span class="bar-label">ERP only</span><div class="bar-track"><div class="bar erp" style="width:14.13%"></div></div><span class="bar-value">0.5065</span></div>
-            <div class="bar-row"><span class="bar-label">Time-order shift</span><div class="bar-track"><div class="bar control" style="width:74.40%"></div></div><span class="bar-value">0.7476</span></div>
-            <div class="bar-row"><span class="bar-label">Eye/muscle signals</span><div class="bar-track"><div class="bar control" style="width:13.68%"></div></div><span class="bar-value">0.5047</span></div>
-          </div>
-          <div class="axis-labels" aria-hidden="true"><span>0.45</span><span>0.55</span><span>0.65</span><span>0.75</span><span>0.85</span></div>
-          <p class="chance-label"><strong>Dashed line:</strong> chance-level AUC = 0.50</p>
-        </div>
+    <section class="section" aria-labelledby="terms-title">
+      <div class="section-heading"><div><h2 id="terms-title">A few words you may see</h2><p class="subhead">You can skip these and still understand the main takeaway.</p></div></div>
+      <div class="glossary">
+        <article><h3>Prediction error</h3><p>The gap between what the model expected and what feedback actually showed.</p></article>
+        <article><h3>ERP</h3><p>Short for “event-related potential”: the average EEG change measured around an event, here the feedback.</p></article>
+        <article><h3>Chance</h3><p>A baseline for comparison. A model that does no better than chance is not reliably distinguishing the outcomes it is asked about.</p></article>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="steps-title">
-      <div class="section-heading"><div><h2 id="steps-title">What happened in the analysis?</h2><p class="subhead">The order matters: first check the choices, then ask whether EEG adds anything.</p></div></div>
-      <div class="steps">
-        <article class="step"><h3>Read the task</h3><p>Match each cue, button press, and feedback event in the public EEG files.</p></article>
-        <article class="step"><h3>Rebuild the choice rule</h3><p>Use the task’s original files to identify which button was optimal for each cue.</p></article>
-        <article class="step"><h3>Fit and check learning</h3><p>Fit learning rate and choice strength on the first 120 trials; predict the next 80.</p></article>
-        <article class="step"><h3>Compare brain signals</h3><p>Measure the feedback response and test whether it improves held-out predictions.</p></article>
-      </div>
-    </section>
-
-    <section class="section two-col" aria-label="Model and control details">
-      <article class="plain-card">
-        <h2>What is reinforcement learning?</h2>
-        <p>The model keeps a running value for each response to each cue. After feedback, it nudges the value toward the outcome.</p>
-        <div class="formula" aria-label="Q is updated by adding learning rate times feedback minus current value">value ← value + learning rate × (feedback − value)</div>
-        <p>A <strong>learning rate</strong> sets how quickly values change. A <strong>choice strength</strong> sets how consistently the model favors the higher-valued response.</p>
-      </article>
-      <article class="plain-card">
-        <h2>Checks that keep us honest</h2>
-        <div class="control-list">
-          <div class="control-item"><span>ERP shuffled within task groups</span><span class="control-value">p = 0.166 <span class="badge">not significant</span></span></div>
-          <div class="control-item"><span>Outcome labels shuffled</span><span class="control-value">AUC 0.497</span></div>
-          <div class="control-item"><span>Eye and muscle proxy signals alone</span><span class="control-value">AUC 0.505</span></div>
-          <div class="control-item"><span>ERP time order shifted</span><span class="control-value">AUC 0.748</span></div>
-        </div>
-      </article>
-    </section>
-
-    <section class="section" aria-labelledby="limits-title">
-      <div class="section-heading"><div><h2 id="limits-title">A few details worth knowing</h2><p class="subhead">This page is a learning summary, not a clinical tool.</p></div></div>
+    <section class="section" aria-labelledby="details-title">
+      <div class="section-heading"><div><h2 id="details-title">Want the research details?</h2><p class="subhead">Open a section only if you want the extra numbers or methods.</p></div></div>
+      <details>
+        <summary>How should I read the model scores?</summary>
+        <p>The behavior-only model had an AUC of 0.7493, and the behavior-plus-EEG model had an AUC of 0.7488. AUC describes how well the model ranks trials where the person switches versus stays; 0.5 is chance-like ranking. The two scores are almost identical, so EEG did not add predictive value here. The behavior model also matched a simple cue-only baseline, so its performance should not be read as proof that the learning model captured learning better than simpler explanations.</p>
+      </details>
+      <details>
+        <summary>What checks were run?</summary>
+        <p>Shuffling outcome labels gave an AUC of 0.497. Eye and muscle proxy signals alone gave an AUC of 0.505, close to chance. The ERP permutation check gave p = 0.166. The time-order-shift score stayed close to the behavior-only result, which is a caution to interpret the added-EEG result carefully; it is not evidence that the EEG itself caused the model’s performance.</p>
+      </details>
+      <details>
+        <summary>How was the EEG prepared?</summary>
+        <p>Signals were filtered and average-referenced, an eye-signal channel was used to identify blink components, and very large-amplitude epochs were removed. Epoch retention varied across participants. This page summarizes the group results and does not show participant-level records.</p>
+      </details>
       <details>
         <summary>Why are there 200 trials if the paper says 160?</summary>
         <p>The paper describes 40 trials for each of four conditions. The dataset’s original task files and analysis script specify 50 for each condition, and the event logs contain 200 linked trials. No clear marker identifies 40 trials to remove, so all 200 were kept and the mismatch is reported.</p>
       </details>
-      <details>
-        <summary>Was the EEG cleaned before measuring it?</summary>
-        <p>Signals were filtered and average-referenced, an eye-signal channel was used to identify blink components, and very large-amplitude epochs were removed. Epoch retention varied across participants; leaving the lowest-retention participant out did not change the cross-validation scores.</p>
-      </details>
-      <details>
-        <summary>What should I take away?</summary>
-        <p>In this dataset and with this feedback measure, the reinforcement-learning model predicted switching, but the EEG feature did not improve those predictions. That does not mean feedback ERPs never relate to learning; it means this analysis did not find extra predictive value here.</p>
-      </details>
     </section>
 
     <section class="section" aria-labelledby="files-title">
-      <div class="section-heading"><div><h2 id="files-title">Explore the files</h2><p class="subhead">Download the summary tables or read the full methods and results.</p></div></div>
+      <div class="section-heading"><div><h2 id="files-title">Explore the project</h2><p class="subhead">Start with the plain-language walkthrough, or open the original sources and group summary files.</p></div></div>
       <div class="downloads">
         <a href="data/analysis_summary.json" download>Group results summary</a>
         <a href="data/cv_metrics.csv" download>Group model scores</a>
@@ -240,11 +248,11 @@
         <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9578330/" target="_blank" rel="noreferrer">Research paper ↗</a>
         <a href="https://github.com/OpenNeuroDatasets/ds003822" target="_blank" rel="noreferrer">Task files ↗</a>
       </div>
-      <p class="footnote">These results describe group-level patterns in a public dataset. They do not diagnose or describe any participant’s health.</p>
+      <p class="footnote">These results describe patterns across a public dataset. They do not diagnose anyone or tell us what an individual participant was thinking or feeling.</p>
     </section>
   </main>
 
-  <footer><div class="wrap">Made as an educational EEG and reinforcement-learning project. No external scripts or libraries are needed to view this page.</div></footer>
+  <footer><div class="wrap">Made as an educational EEG and learning project. EEG records electrical activity at the scalp; it does not read thoughts. No external scripts or libraries are needed to view this page.</div></footer>
 </body>
 </html>
 
