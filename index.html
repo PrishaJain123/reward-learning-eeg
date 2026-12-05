@@ -169,7 +169,7 @@
       <div class="section-heading">
         <div><h2 id="glance-title">Start here: what was the question?</h2><p class="subhead intro">Could the brain’s response to feedback tell us something about the next choice that we couldn’t already learn from the person’s choices?</p></div>
       </div>
-      <div class="answer"><strong>Short answer:</strong> The model using choices and feedback predicted later choices better than chance. Adding the EEG measure did not make those predictions better. That is a useful result: in this analysis, the EEG feature did not add extra predictive information.</div>
+      <div class="answer"><strong>Short answer:</strong> The behavior model predicted later choices better than chance, but did no better than a simpler cue-only model. Adding the EEG measure did not improve predictions. So, in this analysis, EEG did not add extra predictive information.</div>
     </section>
 
     <section class="section" aria-labelledby="trial-title">
@@ -202,7 +202,7 @@
     <section class="section" aria-labelledby="results-title">
       <div class="section-heading"><div><h2 id="results-title">What did we find?</h2><p class="subhead">Here are the main results without the statistics jargon.</p></div></div>
       <div class="grid">
-        <article class="card result-card"><strong class="result-number">67%</strong><p>The behavior model predicted about two out of every three later choices. These were choices it had not used to learn its settings.</p></article>
+        <article class="card result-card"><strong class="result-number">67%</strong><p>The behavior model predicted about two out of every three later choices. It matched a simpler model that used only the cue, so its score is not proof that it learned better than that baseline.</p></article>
         <article class="card result-card"><strong class="result-number">No boost</strong><p>Adding the EEG feedback measure did not improve predictions compared with using behavior alone.</p></article>
         <article class="card result-card"><strong class="result-number">One study</strong><p>This is one dataset and one way of measuring EEG. It does not mean EEG can never help explain learning.</p></article>
       </div>
@@ -221,7 +221,7 @@
       <div class="section-heading"><div><h2 id="details-title">Want the research details?</h2><p class="subhead">Open a section only if you want the extra numbers or methods.</p></div></div>
       <details>
         <summary>How should I read the model scores?</summary>
-        <p>The behavior-only model had an AUC of 0.7493, and the behavior-plus-EEG model had an AUC of 0.7488. AUC describes how well the model ranks trials where the person switches versus stays; 0.5 is chance-like ranking. The two scores are almost identical, so EEG did not add predictive value here. The behavior model also matched a simple cue-only baseline, so its performance should not be read as proof that the learning model captured learning better than simpler explanations.</p>
+        <p>The behavior-only model had an AUC of 0.7493, and the behavior-plus-EEG model had an AUC of 0.7488. AUC describes how well the model ranks trials where the person switches versus stays; 0.5 is chance-like ranking. For this comparison, each round of testing left out one whole participant, then repeated the test for all 25 people. The two scores are almost identical, so EEG did not add predictive value here. The behavior model also matched a simple cue-only baseline, so its performance should not be read as proof that the learning model captured learning better than simpler explanations.</p>
       </details>
       <details>
         <summary>What checks were run?</summary>
