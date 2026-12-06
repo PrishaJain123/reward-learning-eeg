@@ -157,19 +157,19 @@
 <body>
   <header class="hero">
     <div class="wrap">
-      <p class="eyebrow">A beginner-friendly EEG project</p>
+      <p class="eyebrow">My beginner-friendly EEG project</p>
       <h1>Can brain signals help explain how we learn?</h1>
-      <p class="hero-copy">People make choices, get feedback, and learn what tends to work. This project used a public EEG study to ask whether brain activity after feedback helps predict what someone chooses next.</p>
-      <div class="hero-note"><span aria-hidden="true"></span>Public study · 25 participants · Learning project, not a medical tool</div>
+      <p class="hero-copy">People make choices, get feedback, and learn what tends to work. I used data from a public EEG study to explore whether brain activity after feedback helps predict what someone chooses next.</p>
+      <div class="hero-note"><span aria-hidden="true"></span>My learning project · 25 study participants · Not a medical tool</div>
     </div>
   </header>
 
   <main class="wrap">
     <section class="section" aria-labelledby="glance-title">
       <div class="section-heading">
-        <div><h2 id="glance-title">Start here: what was the question?</h2><p class="subhead intro">Could the brain’s response to feedback tell us something about the next choice that we couldn’t already learn from the person’s choices?</p></div>
+        <div><h2 id="glance-title">Start here: what did I ask?</h2><p class="subhead intro">Could the brain’s response to feedback tell me something about the next choice that I couldn’t already learn from the person’s choices?</p></div>
       </div>
-      <div class="answer"><strong>Short answer:</strong> The behavior model predicted later choices better than chance, but did no better than a simpler cue-only model. Adding the EEG measure did not improve predictions. So, in this analysis, EEG did not add extra predictive information.</div>
+      <div class="answer"><strong>Short answer:</strong> I found that my behavior model predicted later choices better than chance, but did no better than a simpler model that used only the cue. Adding the EEG measure did not improve predictions. In this analysis, EEG did not add extra predictive information.</div>
     </section>
 
     <section class="section" aria-labelledby="trial-title">
@@ -187,24 +187,24 @@
       <div class="glossary">
         <article><h3>What the cap does</h3><p>Sensors pick up tiny voltage changes made by many brain cells working together. EEG does not read thoughts.</p></article>
         <article><h3>What “feedback response” means</h3><p>We look at how the EEG signal changes just after the person sees an outcome.</p></article>
-        <article><h3>What this project did</h3><p>It reanalysed EEG and choices already shared in a public research dataset. No new EEG was collected. It is EEG research, not a brain-computer interface: it does not control a device.</p></article>
+        <article><h3>What I did</h3><p>I reanalysed EEG and choices already shared in a public research dataset; I did not collect new EEG. This is EEG research, not a brain-computer interface: it does not control a device.</p></article>
       </div>
     </section>
 
     <section class="section" aria-labelledby="model-title">
-      <div class="section-heading"><div><h2 id="model-title">How did we model learning?</h2><p class="subhead">Think of the model as keeping a small scorecard in its head.</p></div></div>
+      <div class="section-heading"><div><h2 id="model-title">How did I model learning?</h2><p class="subhead">I treated the model like a small scorecard that keeps track of which choices have worked.</p></div></div>
       <div class="plain-card">
-        <p>For each cue and button, the model keeps a score for how rewarding that choice has been so far. After feedback, it nudges the score up or down. Then it uses the scores to estimate which button the person may choose next.</p>
-        <p><strong>Learning rate</strong> means how quickly the score changes after feedback. We fitted the model using the first 120 trials for each person, then checked its predictions on the next 80 trials it had not learned from.</p>
+        <p>For each cue and button, the model keeps a score for how rewarding that choice has been so far. After feedback, it nudges the score up or down. Then it uses those scores to estimate which button the participant may choose next.</p>
+        <p><strong>Learning rate</strong> means how quickly the score changes after feedback. I fitted the model using the first 120 trials for each participant, then checked its predictions on the next 80 trials it had not learned from.</p>
       </div>
     </section>
 
     <section class="section" aria-labelledby="results-title">
-      <div class="section-heading"><div><h2 id="results-title">What did we find?</h2><p class="subhead">Here are the main results without the statistics jargon.</p></div></div>
+      <div class="section-heading"><div><h2 id="results-title">What did I find?</h2><p class="subhead">Here are my main results without the statistics jargon.</p></div></div>
       <div class="grid">
-        <article class="card result-card"><strong class="result-number">67%</strong><p>The behavior model predicted about two out of every three later choices. It matched a simpler model that used only the cue, so its score is not proof that it learned better than that baseline.</p></article>
-        <article class="card result-card"><strong class="result-number">No boost</strong><p>Adding the EEG feedback measure did not improve predictions compared with using behavior alone.</p></article>
-        <article class="card result-card"><strong class="result-number">One study</strong><p>This is one dataset and one way of measuring EEG. It does not mean EEG can never help explain learning.</p></article>
+        <article class="card result-card"><strong class="result-number">67%</strong><p>My behavior model predicted about two out of every three later choices. It matched a simpler model that used only the cue, so this score does not show it learned better than that baseline.</p></article>
+        <article class="card result-card"><strong class="result-number">No boost</strong><p>I found that adding the EEG feedback measure did not improve predictions compared with using behavior alone.</p></article>
+        <article class="card result-card"><strong class="result-number">One study</strong><p>My result comes from one dataset and one way of measuring EEG. It does not mean EEG can never help explain learning.</p></article>
       </div>
     </section>
 
@@ -221,24 +221,24 @@
       <div class="section-heading"><div><h2 id="details-title">Want the research details?</h2><p class="subhead">Open a section only if you want the extra numbers or methods.</p></div></div>
       <details>
         <summary>How should I read the model scores?</summary>
-        <p>The behavior-only model had an AUC of 0.7493, and the behavior-plus-EEG model had an AUC of 0.7488. AUC describes how well the model ranks trials where the person switches versus stays; 0.5 is chance-like ranking. For this comparison, each round of testing left out one whole participant, then repeated the test for all 25 people. The two scores are almost identical, so EEG did not add predictive value here. The behavior model also matched a simple cue-only baseline, so its performance should not be read as proof that the learning model captured learning better than simpler explanations.</p>
+        <p>My behavior-only model had an AUC of 0.7493, and my behavior-plus-EEG model had an AUC of 0.7488. AUC describes how well a model ranks trials where the participant switches versus stays; 0.5 is chance-like ranking. For this comparison, I left out one whole participant at a time, then repeated the test for all 25 people. The two scores are almost identical, so EEG did not add predictive value here. The behavior model also matched a simple cue-only baseline, so I cannot claim that the learning model captured learning better than simpler explanations.</p>
       </details>
       <details>
         <summary>What checks were run?</summary>
-        <p>Shuffling outcome labels gave an AUC of 0.497. Eye and muscle proxy signals alone gave an AUC of 0.505, close to chance. The ERP permutation check gave p = 0.166. The time-order-shift score stayed close to the behavior-only result, which is a caution to interpret the added-EEG result carefully; it is not evidence that the EEG itself caused the model’s performance.</p>
+        <p>When I shuffled outcome labels, the AUC was 0.497. Eye and muscle proxy signals alone gave an AUC of 0.505, close to chance. My ERP permutation check gave p = 0.166. The time-order-shift score stayed close to the behavior-only result, so I interpret the added-EEG result carefully; this check does not show that EEG itself caused the model’s performance.</p>
       </details>
       <details>
         <summary>How was the EEG prepared?</summary>
-        <p>Signals were filtered and average-referenced, an eye-signal channel was used to identify blink components, and very large-amplitude epochs were removed. Epoch retention varied across participants. This page summarizes the group results and does not show participant-level records.</p>
+        <p>I filtered and average-referenced the signals, used an eye-signal channel to identify blink components, and removed very large-amplitude epochs. The amount of usable EEG varied across participants. I share group-level results here, not participant-level records.</p>
       </details>
       <details>
         <summary>Why are there 200 trials if the paper says 160?</summary>
-        <p>The paper describes 40 trials for each of four conditions. The dataset’s original task files and analysis script specify 50 for each condition, and the event logs contain 200 linked trials. No clear marker identifies 40 trials to remove, so all 200 were kept and the mismatch is reported.</p>
+        <p>The paper describes 40 trials for each of four conditions. I found that the dataset’s task files and analysis script specify 50 for each condition, and the event logs contain 200 linked trials. I found no clear marker identifying 40 trials to remove, so I kept all 200 and report the mismatch.</p>
       </details>
     </section>
 
     <section class="section" aria-labelledby="files-title">
-      <div class="section-heading"><div><h2 id="files-title">Explore the project</h2><p class="subhead">Start with the plain-language walkthrough, or open the original sources and group summary files.</p></div></div>
+      <div class="section-heading"><div><h2 id="files-title">Explore my project</h2><p class="subhead">Start with my plain-language walkthrough, or open the original sources and group summary files.</p></div></div>
       <div class="downloads">
         <a href="data/analysis_summary.json" download>Group results summary</a>
         <a href="data/cv_metrics.csv" download>Group model scores</a>
@@ -248,11 +248,11 @@
         <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9578330/" target="_blank" rel="noreferrer">Research paper ↗</a>
         <a href="https://github.com/OpenNeuroDatasets/ds003822" target="_blank" rel="noreferrer">Task files ↗</a>
       </div>
-      <p class="footnote">These results describe patterns across a public dataset. They do not diagnose anyone or tell us what an individual participant was thinking or feeling.</p>
+      <p class="footnote">My results describe patterns across a public dataset. They do not diagnose anyone or tell me what an individual participant was thinking or feeling.</p>
     </section>
   </main>
 
-  <footer><div class="wrap">Made as an educational EEG and learning project. EEG records electrical activity at the scalp; it does not read thoughts. No external scripts or libraries are needed to view this page.</div></footer>
+  <footer><div class="wrap">I made this as an educational EEG and learning project. EEG records electrical activity at the scalp; it does not read thoughts. No external scripts or libraries are needed to view this page.</div></footer>
 </body>
 </html>
 
